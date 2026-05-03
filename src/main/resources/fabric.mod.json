@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "chalkplus",
+  "version": "${version}",
+  "name": "ChalkPlus",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "unlicense",
+  "icon": "assets/chalkplus/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.dalvsync.client.chalkplusDataGenerator"
+    ],
+    "client": [
+      "org.dalvsync.client.chalkplusClient"
+    ],
+    "main": [
+      "org.dalvsync.chalkplus"
+    ]
+  },
+  "mixins": [
+    "chalkplus.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
