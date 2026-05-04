@@ -1,0 +1,70 @@
+package org.dalvsync;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.minecraft.block.Block;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.util.DyeColor;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.registry.Registry;
+
+public class ChalkPlus implements ModInitializer {
+    public static final String MOD_ID = "chalkplus";
+
+    public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ChalkItem> GLOWING_CHALKS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ChalkItem> WAXED_CHALKS = new EnumMap<>(DyeColor.class);
+
+    private static final List<ChalkMarkBlock> ALL_MARK_BLOCKS = new ArrayList<>();
+    private static final List<ChalkItem> ALL_CHALK_ITEMS = new ArrayList<>();
+
+    @Override
+    public void onInitialize() {
+        for (DyeColor color : DyeColor.values()) {
+            String colorName = color.getName();
+            ChalkMarkBlock markBlock = registerBlock(colorName + "_chalk_mark", new ChalkMarkBlock(color));
+            CHALK_MARK_BLOCKS.put(color, markBlock);
+            ALL_MARK_BLOCKS.add(markBlock);
+
+            REGULAR_CHALKS.put(color, registerChalkItem(colorName + "_chalk", markBlock, color, false, false));
+            GLOWING_CHALKS.put(color, registerChalkItem("glowing_" + colorName + "_chalk", markBlock, color, true, false));
+            WAXED_CHALKS.put(color, registerChalkItem("waxed_" + colorName + "_chalk", markBlock, color, false, true));
+        }
+    }
+
+    public static Collection<ChalkMarkBlock> getAllMarkBlocks() {
+        return Collections.unmodifiableList(ALL_MARK_BLOCKS);
+    }
+
+    public static Collection<ChalkItem> getAllChalkItems() {
+        return Collections.unmodifiableList(ALL_CHALK_ITEMS);
+    }
+
+    private static ChalkItem registerChalkItem(String id, ChalkMarkBlock markBlock, DyeColor color, boolean glowing, boolean waxed) {
+        ChalkItem item = new ChalkItem(
+            markBlock,
+            color,
+            glowing,
+            waxed,
+            new FabricItemSettings().group(ItemGroup.DECORATIONS).maxDamage(64)
+        );
+        ALL_CHALK_ITEMS.add(item);
+        return Registry.register(Registry.ITEM, id(id), item);
+    }
+
+    private static ChalkMarkBlock registerBlock(String id, ChalkMarkBlock block) {
+        return Registry.register(Registry.BLOCK, id(id), block);
+    }
+
+    public static Identifier id(String path) {
+        return new Identifier(MOD_ID, path);
+    }
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=up,symbol=dot,glowing=false,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_dot",
+      "x": 90
+    },
+    "facing=up,symbol=dot,glowing=false,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_dot",
+      "x": 90
+    },
+    "facing=up,symbol=dot,glowing=true,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_dot_glow",
+      "x": 90
+    },
+    "facing=up,symbol=dot,glowing=true,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_dot_glow",
+      "x": 90
+    },
+    "facing=north,symbol=arrow_up,glowing=false,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up"
+    },
+    "facing=north,symbol=arrow_up,glowing=false,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up"
+    },
+    "facing=north,symbol=arrow_up,glowing=true,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up_glow"
+    },
+    "facing=north,symbol=arrow_up,glowing=true,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up_glow"
+    },
+    "facing=east,symbol=arrow_right,glowing=false,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up",
+      "y": 90
+    },
+    "facing=east,symbol=arrow_right,glowing=false,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up",
+      "y": 90
+    },
+    "facing=east,symbol=arrow_right,glowing=true,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up_glow",
+      "y": 90
+    },
+    "facing=east,symbol=arrow_right,glowing=true,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_arrow_up_glow",
+      "y": 90
+    },
+    "facing=south,symbol=cross,glowing=false,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_cross",
+      "y": 180
+    },
+    "facing=south,symbol=cross,glowing=false,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_cross",
+      "y": 180
+    },
+    "facing=south,symbol=cross,glowing=true,waxed=false": {
+      "model": "chalkplus:block/red_chalk_mark_cross_glow",
+      "y": 180
+    },
+    "facing=south,symbol=cross,glowing=true,waxed=true": {
+      "model": "chalkplus:block/red_chalk_mark_cross_glow",
+      "y": 180
+    }
+  }
+}

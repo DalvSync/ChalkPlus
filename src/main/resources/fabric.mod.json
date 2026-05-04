@@ -3,21 +3,20 @@
   "id": "chalkplus",
   "version": "${version}",
   "name": "ChalkPlus",
-  "description": "",
-  "authors": [],
+  "description": "Adds colored chalk tools that place regular, glowing, and waxed chalk marks.",
+  "authors": [
+    "DalvSync"
+  ],
   "contact": {},
-  "license": "unlicense",
+  "license": "MIT",
   "icon": "assets/chalkplus/icon.png",
   "environment": "*",
   "entrypoints": {
-    "fabric-datagen": [
-      "org.dalvsync.client.chalkplusDataGenerator"
-    ],
     "client": [
-      "org.dalvsync.client.chalkplusClient"
+      "org.dalvsync.client.ChalkPlusClient"
     ],
     "main": [
-      "org.dalvsync.chalkplus"
+      "org.dalvsync.ChalkPlus"
     ]
   },
   "mixins": [
@@ -25,7 +24,7 @@
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric-api": "*",
+    "fabric": "*",
     "minecraft": "${minecraft_version}"
   }
 }
