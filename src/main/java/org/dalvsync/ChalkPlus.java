@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.block.entity.BlockEntityType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.block.Block;
@@ -22,6 +24,7 @@ public class ChalkPlus implements ModInitializer {
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> GLOWING_CHALKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> WAXED_CHALKS = new EnumMap<>(DyeColor.class);
+    public static BlockEntityType<ChalkMarkBlockEntity> CHALK_MARK_BLOCK_ENTITY;
 
     private static final List<ChalkMarkBlock> ALL_MARK_BLOCKS = new ArrayList<>();
     private static final List<ChalkItem> ALL_CHALK_ITEMS = new ArrayList<>();
@@ -38,6 +41,12 @@ public class ChalkPlus implements ModInitializer {
             GLOWING_CHALKS.put(color, registerChalkItem("glowing_" + colorName + "_chalk", markBlock, color, true, false));
             WAXED_CHALKS.put(color, registerChalkItem("waxed_" + colorName + "_chalk", markBlock, color, false, true));
         }
+
+        CHALK_MARK_BLOCK_ENTITY = Registry.register(
+            Registry.BLOCK_ENTITY_TYPE,
+            id("chalk_mark"),
+            new BlockEntityType<>(ChalkMarkBlockEntity::new, new HashSet<Block>(ALL_MARK_BLOCKS), null)
+        );
     }
 
     public static Collection<ChalkMarkBlock> getAllMarkBlocks() {

@@ -2,15 +2,19 @@ package org.dalvsync;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.Material;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
@@ -30,7 +34,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 
-public class ChalkMarkBlock extends Block implements Waterloggable {
+public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     public static final DirectionProperty FACING = Properties.FACING;
     public static final EnumProperty<ChalkSymbol> SYMBOL = EnumProperty.of("symbol", ChalkSymbol.class);
     public static final BooleanProperty GLOWING = BooleanProperty.of("glowing");
@@ -52,8 +56,7 @@ public class ChalkMarkBlock extends Block implements Waterloggable {
             .noCollision()
             .nonOpaque()
             .dropsNothing()
-            .sounds(BlockSoundGroup.WOOL)
-            .emissiveLighting((state, world, pos) -> state.get(GLOWING)));
+            .sounds(BlockSoundGroup.WOOL));
         this.color = color;
         this.setDefaultState(this.getStateManager().getDefaultState()
             .with(FACING, Direction.UP)
@@ -80,6 +83,30 @@ public class ChalkMarkBlock extends Block implements Waterloggable {
             default:
                 return UP_SHAPE;
         }
+    }
+
+    @Override
+    public BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
+
+    @Override
+    public BlockEntity createBlockEntity(BlockView world) {
+        return new ChalkMarkBlockEntity();
+    }
+
+    @Override
+    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+        ChalkItem item;
+        if (state.get(GLOWING)) {
+            item = ChalkPlus.GLOWING_CHALKS.get(this.color);
+        } else if (state.get(WAXED)) {
+            item = ChalkPlus.WAXED_CHALKS.get(this.color);
+        } else {
+            item = ChalkPlus.REGULAR_CHALKS.get(this.color);
+        }
+
+        return item == null ? new ItemStack(Items.AIR) : new ItemStack(item);
     }
 
     @Override
@@ -176,7 +203,7 @@ public class ChalkMarkBlock extends Block implements Waterloggable {
         }
 
         if (!world.isClient) {
-            world.setBlockState(pos, state.with(SYMBOL, state.get(SYMBOL).next()), 3);
+            world.setBlockState(pos, state.with(SYMBOL, state.get(SYMBOL).nextCenter()), 3);
         }
 
         return ActionResult.success(world.isClient);
@@ -192,6 +219,6 @@ public class ChalkMarkBlock extends Block implements Waterloggable {
     }
 
     public int getTintColor() {
-        return this.color.getFireworkColor();
+        return ChalkColors.getTintColor(this.color);
     }
 }

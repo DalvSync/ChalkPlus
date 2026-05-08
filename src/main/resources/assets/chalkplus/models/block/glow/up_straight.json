@@ -1,0 +1,35 @@
+{
+    "ambientocclusion":  false,
+    "textures":  {
+                     "particle":  "chalkplus:block/chalk_mark_arrow_up",
+                     "tex":  "chalkplus:block/chalk_mark_arrow_up"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                         "to":  [
+                                    16,
+                                    0.1,
+                                    16
+                                ],
+                         "shade":  false,
+                         "light_emission":  15,
+                         "faces":  {
+                                       "up":  {
+                                                  "uv":  [
+                                                             0,
+                                                             0,
+                                                             16,
+                                                             16
+                                                         ],
+                                                  "texture":  "#tex",
+                                                  "tintindex":  0
+                                              }
+                                   }
+                     }
+                 ]
+}

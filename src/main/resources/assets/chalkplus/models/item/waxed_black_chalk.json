@@ -1,6 +1,6 @@
 {
     "parent":  "item/generated",
     "textures":  {
-                     "layer0":  "chalkplus:item/chalk"
+                     "layer0":  "chalkplus:item/waxed_chalk"
                  }
 }

@@ -1,5 +1,5 @@
 {
-    "ambientocclusion":  false,
+    "ambientocclusion":  true,
     "textures":  {
                      "particle":  "chalkplus:block/chalk_mark_arrow_up",
                      "mark":  "chalkplus:block/chalk_mark_arrow_up"
@@ -14,10 +14,15 @@
                          "to":  [
                                     16,
                                     16,
-                                    16
+                                    15.9375
                                 ],
+                         "shade":  true,
                          "faces":  {
                                        "north":  {
+                                                     "texture":  "#mark",
+                                                     "tintindex":  0
+                                                 },
+                                       "south":  {
                                                      "texture":  "#mark",
                                                      "tintindex":  0
                                                  }

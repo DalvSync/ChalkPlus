@@ -2,356 +2,678 @@
     "multipart":  [
                       {
                           "when":  {
-                                       "symbol":  "arrow_up",
-                                       "facing":  "north"
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up"
+                                        "model":  "chalkplus:block/normal/up_diagonal",
+                                        "y":  0
                                     }
                       },
                       {
                           "when":  {
                                        "symbol":  "arrow_up",
-                                       "facing":  "south"
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up",
-                                        "y":  180
+                                        "model":  "chalkplus:block/normal/up_straight"
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "arrow_up",
-                                       "facing":  "east"
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up",
-                                        "y":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_up",
-                                       "facing":  "west"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up",
-                                        "y":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_up",
-                                       "facing":  "up"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up",
-                                        "x":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_up",
-                                       "facing":  "down"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_up",
-                                        "x":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "north"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right"
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "south"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right",
-                                        "y":  180
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "east"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right",
-                                        "y":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "west"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right",
-                                        "y":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "up"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right",
-                                        "x":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_right",
-                                       "facing":  "down"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_right",
-                                        "x":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "north"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down"
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "south"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down",
-                                        "y":  180
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "east"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down",
-                                        "y":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "west"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down",
-                                        "y":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "up"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down",
-                                        "x":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_down",
-                                       "facing":  "down"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_down",
-                                        "x":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_left",
-                                       "facing":  "north"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left"
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_left",
-                                       "facing":  "south"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left",
-                                        "y":  180
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_left",
-                                       "facing":  "east"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left",
+                                        "model":  "chalkplus:block/normal/up_diagonal",
                                         "y":  90
                                     }
                       },
                       {
                           "when":  {
                                        "symbol":  "arrow_left",
-                                       "facing":  "west"
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left",
+                                        "model":  "chalkplus:block/normal/up_straight",
                                         "y":  270
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "arrow_left",
-                                       "facing":  "up"
+                                       "symbol":  "arrow_right",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left",
-                                        "x":  90
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "arrow_left",
-                                       "facing":  "down"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_arrow_left",
-                                        "x":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "north"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross"
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "south"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross",
-                                        "y":  180
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "east"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross",
+                                        "model":  "chalkplus:block/normal/up_straight",
                                         "y":  90
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "west"
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross",
+                                        "model":  "chalkplus:block/normal/up_diagonal",
                                         "y":  270
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "up"
+                                       "symbol":  "arrow_down",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross",
-                                        "x":  90
+                                        "model":  "chalkplus:block/normal/up_straight",
+                                        "y":  180
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "cross",
-                                       "facing":  "down"
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_cross",
-                                        "x":  270
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "dot",
-                                       "facing":  "north"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot"
-                                    }
-                      },
-                      {
-                          "when":  {
-                                       "symbol":  "dot",
-                                       "facing":  "south"
-                                   },
-                          "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot",
+                                        "model":  "chalkplus:block/normal/up_diagonal",
                                         "y":  180
                                     }
                       },
                       {
                           "when":  {
                                        "symbol":  "dot",
-                                       "facing":  "east"
+                                       "facing":  "up",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot",
+                                        "model":  "chalkplus:block/normal/up_dot"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "up",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/up_cross"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_diagonal",
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_straight"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_diagonal",
+                                        "y":  0
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_left",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_straight",
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_right",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_straight",
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_diagonal",
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_straight",
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_diagonal",
                                         "y":  90
                                     }
                       },
                       {
                           "when":  {
                                        "symbol":  "dot",
-                                       "facing":  "west"
+                                       "facing":  "down",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot",
+                                        "model":  "chalkplus:block/normal/down_dot"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "down",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/down_cross"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  270,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  0,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  0,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_left",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  270,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_right",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  90,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  180,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  180,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  90,
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "dot",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_dot",
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "north",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_cross",
+                                        "y":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  0,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  0,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  270,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_left",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  90,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_right",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  270,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  90,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_straight",
+                                        "x":  180,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_diagonal",
+                                        "x":  180,
                                         "y":  270
                                     }
                       },
                       {
                           "when":  {
                                        "symbol":  "dot",
-                                       "facing":  "up"
+                                       "facing":  "south",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot",
+                                        "model":  "chalkplus:block/normal/north_south_dot",
+                                        "x":  0,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "south",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/north_south_cross",
+                                        "x":  0,
+                                        "y":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_left",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
                                         "x":  90
                                     }
                       },
                       {
                           "when":  {
-                                       "symbol":  "dot",
-                                       "facing":  "down"
+                                       "symbol":  "arrow_right",
+                                       "facing":  "west",
+                                       "glowing":  "false"
                                    },
                           "apply":  {
-                                        "model":  "chalkplus:block/chalk_mark_dot",
+                                        "model":  "chalkplus:block/normal/west_east_straight",
                                         "x":  270
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  90
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
+                                        "x":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "dot",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_dot"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "west",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_cross"
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_left",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  270,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
+                                        "x":  0,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_up_right",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  0,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_left",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
+                                        "x":  270,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_right",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
+                                        "x":  90,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_left",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  180,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_straight",
+                                        "x":  180,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "arrow_down_right",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_diagonal",
+                                        "x":  90,
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "dot",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_dot",
+                                        "y":  180
+                                    }
+                      },
+                      {
+                          "when":  {
+                                       "symbol":  "cross",
+                                       "facing":  "east",
+                                       "glowing":  "false"
+                                   },
+                          "apply":  {
+                                        "model":  "chalkplus:block/normal/west_east_cross",
+                                        "y":  180
                                     }
                       }
                   ]

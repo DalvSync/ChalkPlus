@@ -1,0 +1,33 @@
+{
+    "ambientocclusion":  false,
+    "textures":  {
+                     "particle":  "chalkplus:block/chalk_mark_arrow_down_right",
+                     "mark":  "chalkplus:block/chalk_mark_arrow_down_right"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      0,
+                                      0,
+                                      15.875
+                                  ],
+                         "to":  [
+                                    16,
+                                    16,
+                                    15.9375
+                                ],
+                         "light_emission":  15,
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#mark",
+                                                     "tintindex":  0
+                                                 },
+                                       "south":  {
+                                                     "texture":  "#mark",
+                                                     "tintindex":  0
+                                                 }
+                                   }
+                     }
+                 ]
+}

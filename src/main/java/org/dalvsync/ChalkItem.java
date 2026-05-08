@@ -13,6 +13,7 @@ import net.minecraft.util.DyeColor;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class ChalkItem extends Item {
@@ -32,21 +33,37 @@ public class ChalkItem extends Item {
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
         World world = context.getWorld();
-        BlockPos supportPos = context.getBlockPos();
+        BlockPos clickedPos = context.getBlockPos();
+        BlockState clickedState = world.getBlockState(clickedPos);
+        BlockPos supportPos = clickedPos;
         Direction side = context.getSide();
+        BlockPos markPos = supportPos.offset(side);
+        BlockState existingMarkState = null;
+
+        if (clickedState.getBlock() instanceof ChalkMarkBlock) {
+            existingMarkState = clickedState;
+            markPos = clickedPos;
+            side = clickedState.get(ChalkMarkBlock.FACING);
+            supportPos = markPos.offset(side.getOpposite());
+        }
+
         BlockState supportState = world.getBlockState(supportPos);
 
         if (!supportState.isSideSolidFullSquare(world, supportPos, side)) {
             return ActionResult.FAIL;
         }
 
-        BlockPos markPos = supportPos.offset(side);
         BlockState replacedState = world.getBlockState(markPos);
+        if (existingMarkState == null && replacedState.getBlock() instanceof ChalkMarkBlock) {
+            existingMarkState = replacedState;
+        }
+
         FluidState fluidState = replacedState.getFluidState();
         boolean hasFluid = !fluidState.isEmpty();
         boolean isWater = fluidState.getFluid() == Fluids.WATER || fluidState.getFluid() == Fluids.FLOWING_WATER;
+        boolean replacingMark = replacedState.getBlock() instanceof ChalkMarkBlock;
 
-        if (!replacedState.getMaterial().isReplaceable() && !hasFluid) {
+        if (!replacingMark && !replacedState.getMaterial().isReplaceable() && !hasFluid) {
             return ActionResult.FAIL;
         }
 
@@ -54,9 +71,11 @@ public class ChalkItem extends Item {
             return ActionResult.FAIL;
         }
 
+        ChalkSymbol symbol = this.getSymbolForHit(side, context.getHitPos(), existingMarkState);
+
         BlockState placementState = this.markBlock.getDefaultState()
             .with(ChalkMarkBlock.FACING, side)
-            .with(ChalkMarkBlock.SYMBOL, ChalkSymbol.DOT)
+            .with(ChalkMarkBlock.SYMBOL, symbol)
             .with(ChalkMarkBlock.GLOWING, this.glowing)
             .with(ChalkMarkBlock.WAXED, this.waxed)
             .with(ChalkMarkBlock.WATERLOGGED, this.waxed && isWater);
@@ -93,7 +112,7 @@ public class ChalkItem extends Item {
     }
 
     public int getTintColor() {
-        return this.color.getFireworkColor();
+        return ChalkColors.getTintColor(this.color);
     }
 
     public boolean isGlowing() {
@@ -106,5 +125,64 @@ public class ChalkItem extends Item {
 
     public ChalkMarkBlock getMarkBlock() {
         return this.markBlock;
+    }
+
+    private ChalkSymbol getSymbolForHit(Direction side, Vec3d hitPos, BlockState existingMarkState) {
+        double x = fraction(hitPos.x);
+        double y = fraction(hitPos.y);
+        double z = fraction(hitPos.z);
+        int row;
+        int column;
+
+        switch (side) {
+            case NORTH:
+            case SOUTH:
+                row = getGridIndex(1.0D - y);
+                column = getGridIndex(x);
+                break;
+            case EAST:
+            case WEST:
+                row = getGridIndex(1.0D - y);
+                column = getGridIndex(z);
+                break;
+            case DOWN:
+            case UP:
+            default:
+                row = getGridIndex(z);
+                column = getGridIndex(x);
+                break;
+        }
+
+        if (row == 1 && column == 1) {
+            return existingMarkState != null ? existingMarkState.get(ChalkMarkBlock.SYMBOL).nextCenter() : ChalkSymbol.DOT;
+        }
+
+        switch (row * 3 + column) {
+            case 0:
+                return ChalkSymbol.ARROW_UP_LEFT;
+            case 1:
+                return ChalkSymbol.ARROW_UP;
+            case 2:
+                return ChalkSymbol.ARROW_UP_RIGHT;
+            case 3:
+                return ChalkSymbol.ARROW_LEFT;
+            case 5:
+                return ChalkSymbol.ARROW_RIGHT;
+            case 6:
+                return ChalkSymbol.ARROW_DOWN_LEFT;
+            case 7:
+                return ChalkSymbol.ARROW_DOWN;
+            case 8:
+            default:
+                return ChalkSymbol.ARROW_DOWN_RIGHT;
+        }
+    }
+
+    private static double fraction(double value) {
+        return value - Math.floor(value);
+    }
+
+    private static int getGridIndex(double value) {
+        return Math.min(2, (int) (value * 3.0D));
     }
 }
