@@ -1,5 +1,6 @@
 package org.dalvsync;
 
+import java.util.Random;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -15,6 +16,7 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
@@ -47,6 +49,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     private static final VoxelShape SOUTH_SHAPE = Block.createCuboidShape(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 1.0D);
     private static final VoxelShape EAST_SHAPE = Block.createCuboidShape(0.0D, 0.0D, 0.0D, 1.0D, 16.0D, 16.0D);
     private static final VoxelShape WEST_SHAPE = Block.createCuboidShape(15.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
+    private static final int RAIN_WASH_CHANCE = 2;
 
     private final DyeColor color;
 
@@ -56,6 +59,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             .noCollision()
             .nonOpaque()
             .dropsNothing()
+            .ticksRandomly()
             .sounds(BlockSoundGroup.WOOL));
         this.color = color;
         this.setDefaultState(this.getStateManager().getDefaultState()
@@ -135,8 +139,13 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         }
 
         FluidState fluidState = world.getFluidState(pos);
-        if (!state.get(WAXED) && !fluidState.isEmpty()) {
+        if (!state.get(WAXED) && isWater(fluidState.getFluid())) {
             return fluidState.getBlockState();
+        }
+
+        FluidState neighborFluidState = neighborState.getFluidState();
+        if (!state.get(WAXED) && isWater(neighborFluidState.getFluid())) {
+            return neighborFluidState.getBlockState();
         }
 
         if (state.get(WATERLOGGED)) {
@@ -153,15 +162,18 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     @Override
     public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
-        return state.get(WAXED)
-            && !state.get(WATERLOGGED)
-            && (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER);
+        return !state.get(WATERLOGGED) && isWater(fluid);
     }
 
     @Override
     public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluidState) {
+        Fluid fluid = fluidState.getFluid();
+        if (!isWater(fluid)) {
+            return false;
+        }
+
         if (state.get(WAXED)) {
-            if (!state.get(WATERLOGGED) && (fluidState.getFluid() == Fluids.WATER || fluidState.getFluid() == Fluids.FLOWING_WATER)) {
+            if (!state.get(WATERLOGGED)) {
                 world.setBlockState(pos, state.with(WATERLOGGED, true), 3);
                 world.getFluidTickScheduler().schedule(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
                 return true;
@@ -170,12 +182,9 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             return false;
         }
 
-        if (!fluidState.isEmpty()) {
-            world.setBlockState(pos, fluidState.getBlockState(), 3);
-            return true;
-        }
-
-        return false;
+        world.setBlockState(pos, fluidState.getBlockState(), 3);
+        world.getFluidTickScheduler().schedule(pos, fluid, fluid.getTickRate(world));
+        return true;
     }
 
     @Override
@@ -186,6 +195,13 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         }
 
         return Fluids.EMPTY;
+    }
+
+    @Override
+    public void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+        if (!state.get(WAXED) && world.hasRain(pos) && random.nextInt(RAIN_WASH_CHANCE) == 0) {
+            world.removeBlock(pos, false);
+        }
     }
 
     @Override
@@ -220,5 +236,9 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     public int getTintColor() {
         return ChalkColors.getTintColor(this.color);
+    }
+
+    private static boolean isWater(Fluid fluid) {
+        return fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER;
     }
 }

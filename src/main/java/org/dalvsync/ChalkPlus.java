@@ -19,6 +19,7 @@ import net.minecraft.util.registry.Registry;
 
 public class ChalkPlus implements ModInitializer {
     public static final String MOD_ID = "chalkplus";
+    public static final int CHALK_DURABILITY = 64;
 
     public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
@@ -63,7 +64,7 @@ public class ChalkPlus implements ModInitializer {
             color,
             glowing,
             waxed,
-            new FabricItemSettings().group(ItemGroup.DECORATIONS).maxDamage(64)
+            new FabricItemSettings().group(ItemGroup.DECORATIONS).maxDamage(CHALK_DURABILITY)
         );
         ALL_CHALK_ITEMS.add(item);
         return Registry.register(Registry.ITEM, id(id), item);
