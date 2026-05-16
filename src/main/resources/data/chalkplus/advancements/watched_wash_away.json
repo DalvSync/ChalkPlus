@@ -1,0 +1,22 @@
+{
+  "parent": "chalkplus:first_mark",
+  "display": {
+    "icon": {
+      "item": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.chalkplus.watched_wash_away.title"
+    },
+    "description": {
+      "translate": "advancements.chalkplus.watched_wash_away.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

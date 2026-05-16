@@ -1,0 +1,10 @@
+{
+  "draw_chalk": {
+    "subtitle": "subtitles.chalkplus.draw_chalk",
+    "sounds": [
+      "chalkplus:chalk_sound_1",
+      "chalkplus:chalk_sound_2",
+      "chalkplus:chalk_sound_3"
+    ]
+  }
+}

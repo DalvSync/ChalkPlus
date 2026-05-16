@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.registry.Registry;
@@ -20,6 +21,8 @@ import net.minecraft.util.registry.Registry;
 public class ChalkPlus implements ModInitializer {
     public static final String MOD_ID = "chalkplus";
     public static final int CHALK_DURABILITY = 64;
+    public static final Identifier CHALK_DRAW_SOUND_ID = id("draw_chalk");
+    public static final SoundEvent CHALK_DRAW_SOUND = new SoundEvent(CHALK_DRAW_SOUND_ID);
 
     public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
@@ -32,6 +35,8 @@ public class ChalkPlus implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Registry.register(Registry.SOUND_EVENT, CHALK_DRAW_SOUND_ID, CHALK_DRAW_SOUND);
+
         for (DyeColor color : DyeColor.values()) {
             String colorName = color.getName();
             ChalkMarkBlock markBlock = registerBlock(colorName + "_chalk_mark", new ChalkMarkBlock(color));
@@ -48,6 +53,8 @@ public class ChalkPlus implements ModInitializer {
             id("chalk_mark"),
             new BlockEntityType<>(ChalkMarkBlockEntity::new, new HashSet<Block>(ALL_MARK_BLOCKS), null)
         );
+
+        ChalkNetworking.registerServerReceivers();
     }
 
     public static Collection<ChalkMarkBlock> getAllMarkBlocks() {

@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "chalkplus:white_chalk"
+    },
+    "title": {
+      "translate": "advancements.chalkplus.root.title"
+    },
+    "description": {
+      "translate": "advancements.chalkplus.root.description"
+    },
+    "background": "minecraft:textures/block/black_concrete.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

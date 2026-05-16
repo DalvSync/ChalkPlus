@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.Material;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
@@ -41,6 +42,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     public static final EnumProperty<ChalkSymbol> SYMBOL = EnumProperty.of("symbol", ChalkSymbol.class);
     public static final BooleanProperty GLOWING = BooleanProperty.of("glowing");
     public static final BooleanProperty WAXED = BooleanProperty.of("waxed");
+    public static final BooleanProperty CUSTOM = BooleanProperty.of("custom");
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
     private static final VoxelShape UP_SHAPE = Block.createCuboidShape(0.0D, 0.0D, 0.0D, 16.0D, 1.0D, 16.0D);
@@ -67,6 +69,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             .with(SYMBOL, ChalkSymbol.DOT)
             .with(GLOWING, false)
             .with(WAXED, false)
+            .with(CUSTOM, false)
             .with(WATERLOGGED, false));
     }
 
@@ -91,7 +94,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     @Override
     public BlockRenderType getRenderType(BlockState state) {
-        return BlockRenderType.MODEL;
+        return state.get(CUSTOM) ? BlockRenderType.INVISIBLE : BlockRenderType.MODEL;
     }
 
     @Override
@@ -139,12 +142,22 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         }
 
         FluidState fluidState = world.getFluidState(pos);
-        if (!state.get(WAXED) && isWater(fluidState.getFluid())) {
-            return fluidState.getBlockState();
+        if (state.get(CUSTOM) && isWater(fluidState.getFluid())) {
+            return this.washCustomDrawing(world, pos, state, fluidState.getBlockState(), true);
         }
 
         FluidState neighborFluidState = neighborState.getFluidState();
+        if (state.get(CUSTOM) && isWater(neighborFluidState.getFluid())) {
+            return this.washCustomDrawing(world, pos, state, neighborFluidState.getBlockState(), true);
+        }
+
+        if (!state.get(WAXED) && isWater(fluidState.getFluid())) {
+            ChalkAdvancements.grantWashedAway(world, pos);
+            return fluidState.getBlockState();
+        }
+
         if (!state.get(WAXED) && isWater(neighborFluidState.getFluid())) {
+            ChalkAdvancements.grantWashedAway(world, pos);
             return neighborFluidState.getBlockState();
         }
 
@@ -172,6 +185,19 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             return false;
         }
 
+        if (state.get(CUSTOM)) {
+            BlockState washedState = this.washCustomDrawing(world, pos, state, fluidState.getBlockState(), true);
+            if (washedState.getBlock() instanceof ChalkMarkBlock) {
+                world.setBlockState(pos, washedState, 3);
+                world.getFluidTickScheduler().schedule(pos, fluid, fluid.getTickRate(world));
+            } else {
+                world.setBlockState(pos, fluidState.getBlockState(), 3);
+                world.getFluidTickScheduler().schedule(pos, fluid, fluid.getTickRate(world));
+            }
+
+            return true;
+        }
+
         if (state.get(WAXED)) {
             if (!state.get(WATERLOGGED)) {
                 world.setBlockState(pos, state.with(WATERLOGGED, true), 3);
@@ -182,6 +208,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             return false;
         }
 
+        ChalkAdvancements.grantWashedAway(world, pos);
         world.setBlockState(pos, fluidState.getBlockState(), 3);
         world.getFluidTickScheduler().schedule(pos, fluid, fluid.getTickRate(world));
         return true;
@@ -199,9 +226,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     @Override
     public void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (!state.get(WAXED) && world.hasRain(pos) && random.nextInt(RAIN_WASH_CHANCE) == 0) {
-            world.removeBlock(pos, false);
-        }
+        this.tryWashByEnvironment(world, pos, state, random);
     }
 
     @Override
@@ -227,7 +252,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FACING, SYMBOL, GLOWING, WAXED, WATERLOGGED);
+        builder.add(FACING, SYMBOL, GLOWING, WAXED, CUSTOM, WATERLOGGED);
     }
 
     public DyeColor getColor() {
@@ -240,5 +265,134 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     private static boolean isWater(Fluid fluid) {
         return fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER;
+    }
+
+    boolean tryWashByEnvironment(ServerWorld world, BlockPos pos, BlockState state, Random random) {
+        if (this.tryWashByWater(world, pos, state)) {
+            return true;
+        }
+
+        return this.tryWashByRain(world, pos, state, random);
+    }
+
+    boolean tryWashCustomDrawingByRain(ServerWorld world, BlockPos pos, BlockState state, Random random) {
+        return state.get(CUSTOM) && this.tryWashByRain(world, pos, state, random);
+    }
+
+    private boolean tryWashByWater(ServerWorld world, BlockPos pos, BlockState state) {
+        FluidState markFluidState = world.getFluidState(pos);
+        FluidState washingFluidState = this.getWashingFluidState(world, pos, state);
+        if (!isWater(washingFluidState.getFluid())) {
+            return false;
+        }
+
+        if (state.get(CUSTOM)) {
+            BlockState emptyState = isWater(markFluidState.getFluid())
+                ? markFluidState.getBlockState()
+                : Blocks.AIR.getDefaultState();
+            return this.applyCustomWash(world, pos, state, emptyState, state.get(WATERLOGGED) || isWater(markFluidState.getFluid()));
+        }
+
+        if (state.get(WAXED)) {
+            return false;
+        }
+
+        ChalkAdvancements.grantWashedAway(world, pos);
+        if (isWater(markFluidState.getFluid())) {
+            world.setBlockState(pos, markFluidState.getBlockState(), 3);
+        } else {
+            world.removeBlock(pos, false);
+        }
+
+        return true;
+    }
+
+    private boolean tryWashByRain(ServerWorld world, BlockPos pos, BlockState state, Random random) {
+        if (!this.hasRainOnMark(world, pos, state) || random.nextInt(RAIN_WASH_CHANCE) != 0) {
+            return false;
+        }
+
+        if (state.get(CUSTOM)) {
+            return this.applyCustomWash(world, pos, state, Blocks.AIR.getDefaultState(), state.get(WATERLOGGED));
+        }
+
+        if (state.get(WAXED)) {
+            return false;
+        }
+
+        ChalkAdvancements.grantWashedAway(world, pos);
+        world.removeBlock(pos, false);
+        return true;
+    }
+
+    private boolean applyCustomWash(ServerWorld world, BlockPos pos, BlockState state, BlockState emptyState, boolean waterlogged) {
+        BlockState washedState = this.washCustomDrawing(world, pos, state, emptyState, waterlogged);
+        if (washedState.getBlock() instanceof ChalkMarkBlock) {
+            if (washedState != state) {
+                world.setBlockState(pos, washedState, 3);
+            }
+        } else {
+            if (emptyState.isAir()) {
+                world.removeBlock(pos, false);
+            } else {
+                world.setBlockState(pos, emptyState, 3);
+            }
+        }
+
+        return true;
+    }
+
+    private FluidState getWashingFluidState(World world, BlockPos pos, BlockState state) {
+        FluidState fluidState = world.getFluidState(pos);
+        if (isWater(fluidState.getFluid())) {
+            return fluidState;
+        }
+
+        Direction facing = state.get(FACING);
+        fluidState = world.getFluidState(pos.offset(facing));
+        if (isWater(fluidState.getFluid())) {
+            return fluidState;
+        }
+
+        for (Direction direction : Direction.values()) {
+            fluidState = world.getFluidState(pos.offset(direction));
+            if (isWater(fluidState.getFluid())) {
+                return fluidState;
+            }
+        }
+
+        return Fluids.EMPTY.getDefaultState();
+    }
+
+    private boolean hasRainOnMark(World world, BlockPos pos, BlockState state) {
+        Direction facing = state.get(FACING);
+        return world.hasRain(pos) || world.hasRain(pos.offset(facing));
+    }
+
+    private BlockState washCustomDrawing(WorldAccess world, BlockPos pos, BlockState state, BlockState emptyState, boolean waterlogged) {
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if (!(blockEntity instanceof ChalkMarkBlockEntity)) {
+            ChalkAdvancements.grantWashedAway(world, pos);
+            return emptyState;
+        }
+
+        ChalkMarkBlockEntity chalkMarkBlockEntity = (ChalkMarkBlockEntity) blockEntity;
+        boolean changed = chalkMarkBlockEntity.removeNonWaxedPixels();
+        if (changed) {
+            ChalkAdvancements.grantWashedAway(world, pos);
+        }
+
+        if (!chalkMarkBlockEntity.hasDrawing()) {
+            return emptyState;
+        }
+
+        BlockState updatedState = state
+            .with(GLOWING, chalkMarkBlockEntity.hasGlowingDrawing())
+            .with(WAXED, chalkMarkBlockEntity.hasWaxedDrawing())
+            .with(WATERLOGGED, waterlogged && chalkMarkBlockEntity.hasWaxedDrawing());
+        if (changed) {
+            chalkMarkBlockEntity.sync();
+        }
+        return updatedState;
     }
 }

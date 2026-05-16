@@ -1,0 +1,22 @@
+{
+  "parent": "chalkplus:first_mark",
+  "display": {
+    "icon": {
+      "item": "chalkplus:waxed_white_chalk"
+    },
+    "title": {
+      "translate": "advancements.chalkplus.waxed_mark.title"
+    },
+    "description": {
+      "translate": "advancements.chalkplus.waxed_mark.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

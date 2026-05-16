@@ -3,10 +3,11 @@ package org.dalvsync;
 import net.minecraft.block.BlockState;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.DyeColor;
@@ -78,6 +79,7 @@ public class ChalkItem extends Item {
             .with(ChalkMarkBlock.SYMBOL, symbol)
             .with(ChalkMarkBlock.GLOWING, this.glowing)
             .with(ChalkMarkBlock.WAXED, this.waxed)
+            .with(ChalkMarkBlock.CUSTOM, false)
             .with(ChalkMarkBlock.WATERLOGGED, this.waxed && isWater);
 
         if (!this.markBlock.canPlaceAt(placementState, world, markPos)) {
@@ -86,6 +88,15 @@ public class ChalkItem extends Item {
 
         if (!world.isClient) {
             world.setBlockState(markPos, placementState, 3);
+            BlockEntity blockEntity = world.getBlockEntity(markPos);
+            if (blockEntity instanceof ChalkMarkBlockEntity) {
+                ChalkMarkBlockEntity chalkMarkBlockEntity = (ChalkMarkBlockEntity) blockEntity;
+                if (context.getPlayer() != null) {
+                    chalkMarkBlockEntity.setOwnerUuid(context.getPlayer().getUuid());
+                }
+                chalkMarkBlockEntity.clearDrawing();
+                chalkMarkBlockEntity.sync();
+            }
 
             ItemStack stack = context.getStack();
             if (context.getPlayer() != null && !context.getPlayer().abilities.creativeMode) {
@@ -93,14 +104,17 @@ public class ChalkItem extends Item {
                 stack.damage(1, context.getPlayer(), player -> player.sendToolBreakStatus(hand));
             }
 
-            BlockSoundGroup soundGroup = placementState.getSoundGroup();
+            if (context.getPlayer() instanceof ServerPlayerEntity) {
+                ChalkAdvancements.grantMarkPlaced((ServerPlayerEntity) context.getPlayer(), this);
+            }
+
             world.playSound(
                 null,
                 markPos,
-                soundGroup.getPlaceSound(),
+                ChalkPlus.CHALK_DRAW_SOUND,
                 SoundCategory.BLOCKS,
-                (soundGroup.getVolume() + 1.0F) * 0.5F,
-                soundGroup.getPitch() * 0.8F
+                0.75F,
+                0.95F + world.random.nextFloat() * 0.1F
             );
         }
 
