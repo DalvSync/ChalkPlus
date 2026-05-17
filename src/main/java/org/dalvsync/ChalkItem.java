@@ -1,7 +1,6 @@
 package org.dalvsync;
 
 import net.minecraft.block.BlockState;
-import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.block.entity.BlockEntity;
@@ -102,7 +101,7 @@ public class ChalkItem extends Item {
             ItemStack stack = context.getStack();
             if (context.getPlayer() != null && !context.getPlayer().getAbilities().creativeMode) {
                 Hand hand = context.getHand();
-                stack.damage(1, context.getPlayer(), getEquipmentSlot(hand));
+                stack.damage(1, context.getPlayer(), player -> player.sendToolBreakStatus(hand));
             }
 
             if (context.getPlayer() instanceof ServerPlayerEntity) {
@@ -199,9 +198,5 @@ public class ChalkItem extends Item {
 
     private static int getGridIndex(double value) {
         return Math.min(2, (int) (value * 3.0D));
-    }
-
-    private static EquipmentSlot getEquipmentSlot(Hand hand) {
-        return hand == Hand.OFF_HAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
     }
 }

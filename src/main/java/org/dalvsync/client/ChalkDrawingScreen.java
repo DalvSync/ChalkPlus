@@ -1,11 +1,13 @@
 package org.dalvsync.client;
 
 import java.util.Arrays;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.item.ItemStack;
+import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
@@ -205,13 +207,15 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     private void sendDrawing() {
-        ClientPlayNetworking.send(new ChalkNetworking.SaveDrawingPayload(
-            this.markPos,
-            this.facing,
-            this.hand,
-            this.drawingUpDirection,
-            this.drawing
-        ));
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeBlockPos(this.markPos);
+        buf.writeEnumConstant(this.facing);
+        buf.writeEnumConstant(this.hand);
+        buf.writeEnumConstant(this.drawingUpDirection);
+        for (int pixel : this.drawing) {
+            buf.writeInt(ChalkMarkBlockEntity.sanitizePixel(pixel));
+        }
+        ClientPlayNetworking.send(ChalkNetworking.SAVE_DRAWING, buf);
     }
 
     private void layout() {

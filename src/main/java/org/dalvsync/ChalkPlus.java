@@ -39,7 +39,6 @@ public class ChalkPlus implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ChalkNetworking.registerPayloadTypes();
         Registry.register(Registries.SOUND_EVENT, CHALK_DRAW_SOUND_ID, CHALK_DRAW_SOUND);
 
         for (DyeColor color : DyeColor.values()) {

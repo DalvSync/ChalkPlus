@@ -4,7 +4,6 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -206,8 +205,8 @@ public class ChalkMarkBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void readNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
-        super.readNbt(tag, registryLookup);
+    public void readNbt(NbtCompound tag) {
+        super.readNbt(tag);
         BlockState state = this.getCachedState();
         if (tag.contains(DRAWING_COLORS_KEY, 11)) {
             this.setDrawing(tag.getIntArray(DRAWING_COLORS_KEY));
@@ -228,8 +227,8 @@ public class ChalkMarkBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void writeNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
-        super.writeNbt(tag, registryLookup);
+    protected void writeNbt(NbtCompound tag) {
+        super.writeNbt(tag);
         tag.putIntArray(DRAWING_COLORS_KEY, this.drawing);
         tag.putString(DRAWING_UP_KEY, this.drawingUpDirection.getName());
         if (this.ownerUuid != null) {
@@ -244,8 +243,8 @@ public class ChalkMarkBlockEntity extends BlockEntity {
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registryLookup) {
-        return this.createNbt(registryLookup);
+    public NbtCompound toInitialChunkDataNbt() {
+        return this.createNbt();
     }
 
     private void setLegacyDrawing(byte[] drawing, BlockState state) {

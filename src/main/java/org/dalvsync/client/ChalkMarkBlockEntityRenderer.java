@@ -14,6 +14,7 @@ import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import net.minecraft.util.math.Direction;
 import org.dalvsync.ChalkMarkBlock;
@@ -339,15 +340,16 @@ public class ChalkMarkBlockEntityRenderer implements BlockEntityRenderer<ChalkMa
         float normalZ
     ) {
         Matrix4f model = entry.getPositionMatrix();
-        this.vertex(vertexConsumer, entry, model, x1, y1, z1, red, green, blue, light, 0.0F, 1.0F, normalX, normalY, normalZ);
-        this.vertex(vertexConsumer, entry, model, x2, y2, z2, red, green, blue, light, 1.0F, 1.0F, normalX, normalY, normalZ);
-        this.vertex(vertexConsumer, entry, model, x3, y3, z3, red, green, blue, light, 1.0F, 0.0F, normalX, normalY, normalZ);
-        this.vertex(vertexConsumer, entry, model, x4, y4, z4, red, green, blue, light, 0.0F, 0.0F, normalX, normalY, normalZ);
+        Matrix3f normal = entry.getNormalMatrix();
+        this.vertex(vertexConsumer, normal, model, x1, y1, z1, red, green, blue, light, 0.0F, 1.0F, normalX, normalY, normalZ);
+        this.vertex(vertexConsumer, normal, model, x2, y2, z2, red, green, blue, light, 1.0F, 1.0F, normalX, normalY, normalZ);
+        this.vertex(vertexConsumer, normal, model, x3, y3, z3, red, green, blue, light, 1.0F, 0.0F, normalX, normalY, normalZ);
+        this.vertex(vertexConsumer, normal, model, x4, y4, z4, red, green, blue, light, 0.0F, 0.0F, normalX, normalY, normalZ);
     }
 
     private void vertex(
         VertexConsumer vertexConsumer,
-        MatrixStack.Entry entry,
+        Matrix3f normal,
         Matrix4f model,
         float x,
         float y,
@@ -367,7 +369,7 @@ public class ChalkMarkBlockEntityRenderer implements BlockEntityRenderer<ChalkMa
             .texture(textureU, textureV)
             .overlay(OverlayTexture.DEFAULT_UV)
             .light(light)
-            .normal(entry, normalX, normalY, normalZ)
+            .normal(normal, normalX, normalY, normalZ)
             .next();
     }
 
