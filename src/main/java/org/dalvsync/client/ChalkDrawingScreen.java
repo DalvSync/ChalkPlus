@@ -105,7 +105,7 @@ public class ChalkDrawingScreen extends Screen {
 
         if (this.isButtonHovered(mouseX, mouseY, this.cancelLeft, this.buttonTop)) {
             this.closedByButton = true;
-            this.client.setScreen(null);
+            this.client.openScreen(null);
             return true;
         }
 
@@ -133,7 +133,7 @@ public class ChalkDrawingScreen extends Screen {
             this.sendDrawing();
         }
 
-        this.client.setScreen(null);
+        this.client.openScreen(null);
     }
 
     @Override
@@ -205,7 +205,7 @@ public class ChalkDrawingScreen extends Screen {
     private void saveAndClose() {
         this.closedByButton = true;
         this.sendDrawing();
-        this.client.setScreen(null);
+        this.client.openScreen(null);
     }
 
     private void sendDrawing() {
