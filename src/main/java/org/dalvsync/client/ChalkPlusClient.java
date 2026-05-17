@@ -136,8 +136,8 @@ public class ChalkPlusClient implements ClientModInitializer {
             drawingUpDirection = normalizeDrawingUpDirection(facing, pendingDrawing.drawingUpDirection, player.getHorizontalFacing());
         }
 
-        int faceColor = supportState.getTopMaterialColor(world, supportPos).color;
-        client.openScreen(new ChalkDrawingScreen(markPos, facing, hand, drawingUpDirection, drawing, (ChalkItem) stack.getItem(), supportState, faceColor));
+        int faceColor = supportState.getMapColor(world, supportPos).color;
+        client.setScreen(new ChalkDrawingScreen(markPos, facing, hand, drawingUpDirection, drawing, (ChalkItem) stack.getItem(), supportState, faceColor));
         return ActionResult.FAIL;
     }
 

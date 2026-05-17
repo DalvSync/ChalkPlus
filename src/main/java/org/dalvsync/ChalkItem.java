@@ -99,7 +99,7 @@ public class ChalkItem extends Item {
             }
 
             ItemStack stack = context.getStack();
-            if (context.getPlayer() != null && !context.getPlayer().abilities.creativeMode) {
+            if (context.getPlayer() != null && !context.getPlayer().getAbilities().creativeMode) {
                 Hand hand = context.getHand();
                 stack.damage(1, context.getPlayer(), player -> player.sendToolBreakStatus(hand));
             }

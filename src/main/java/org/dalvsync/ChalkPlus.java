@@ -10,6 +10,7 @@ import java.util.Map;
 import net.minecraft.block.entity.BlockEntityType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -51,7 +52,10 @@ public class ChalkPlus implements ModInitializer {
         CHALK_MARK_BLOCK_ENTITY = Registry.register(
             Registry.BLOCK_ENTITY_TYPE,
             id("chalk_mark"),
-            new BlockEntityType<>(ChalkMarkBlockEntity::new, new HashSet<Block>(ALL_MARK_BLOCKS), null)
+            FabricBlockEntityTypeBuilder.create(
+                ChalkMarkBlockEntity::new,
+                ALL_MARK_BLOCKS.toArray(new Block[0])
+            ).build(null)
         );
 
         ChalkNetworking.registerServerReceivers();

@@ -140,7 +140,7 @@ public final class ChalkNetworking {
             );
         }
 
-        if (!player.abilities.creativeMode && paintedPixels > 0) {
+        if (!player.getAbilities().creativeMode && paintedPixels > 0) {
             stack.damage(paintedPixels, player, brokenPlayer -> brokenPlayer.sendToolBreakStatus(hand));
         }
 
@@ -197,8 +197,8 @@ public final class ChalkNetworking {
             return (ChalkMarkBlockEntity) blockEntity;
         }
 
-        ChalkMarkBlockEntity chalkMarkBlockEntity = new ChalkMarkBlockEntity();
-        world.setBlockEntity(pos, chalkMarkBlockEntity);
+        ChalkMarkBlockEntity chalkMarkBlockEntity = new ChalkMarkBlockEntity(pos, world.getBlockState(pos));
+        world.addBlockEntity(chalkMarkBlockEntity);
         return chalkMarkBlockEntity;
     }
 

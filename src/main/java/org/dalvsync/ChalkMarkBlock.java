@@ -11,6 +11,8 @@ import net.minecraft.block.Material;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.BlockEntityTicker;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.fluid.FluidState;
@@ -98,8 +100,13 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public BlockEntity createBlockEntity(BlockView world) {
-        return new ChalkMarkBlockEntity();
+    public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
+        return new ChalkMarkBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
+        return world.isClient ? null : checkType(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
     }
 
     @Override
@@ -215,13 +222,13 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public Fluid tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
         if (state.get(WAXED) && state.get(WATERLOGGED)) {
             world.setBlockState(pos, state.with(WATERLOGGED, false), 3);
-            return Fluids.WATER;
+            return new ItemStack(Items.WATER_BUCKET);
         }
 
-        return Fluids.EMPTY;
+        return ItemStack.EMPTY;
     }
 
     @Override

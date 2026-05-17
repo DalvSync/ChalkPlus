@@ -9,8 +9,8 @@ import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.render.block.BlockRenderManager;
-import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
@@ -20,13 +20,12 @@ import net.minecraft.util.math.Direction;
 import org.dalvsync.ChalkMarkBlock;
 import org.dalvsync.ChalkMarkBlockEntity;
 
-public class ChalkMarkBlockEntityRenderer extends BlockEntityRenderer<ChalkMarkBlockEntity> {
+public class ChalkMarkBlockEntityRenderer implements BlockEntityRenderer<ChalkMarkBlockEntity> {
     private static final int FULL_BRIGHT = LightmapTextureManager.pack(15, 15);
     private static final double OFFSET = 0.004D;
     private static final Identifier PIXEL_TEXTURE = new Identifier("minecraft", "textures/block/white_concrete.png");
 
-    public ChalkMarkBlockEntityRenderer(BlockEntityRenderDispatcher dispatcher) {
-        super(dispatcher);
+    public ChalkMarkBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
     }
 
     @Override
