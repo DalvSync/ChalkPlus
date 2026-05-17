@@ -4,26 +4,26 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.block.entity.BlockEntityType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.registry.Registry;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
 
 public class ChalkPlus implements ModInitializer {
     public static final String MOD_ID = "chalkplus";
     public static final int CHALK_DURABILITY = 64;
     public static final Identifier CHALK_DRAW_SOUND_ID = id("draw_chalk");
-    public static final SoundEvent CHALK_DRAW_SOUND = new SoundEvent(CHALK_DRAW_SOUND_ID);
+    public static final SoundEvent CHALK_DRAW_SOUND = SoundEvent.of(CHALK_DRAW_SOUND_ID);
 
     public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
@@ -36,7 +36,7 @@ public class ChalkPlus implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Registry.register(Registry.SOUND_EVENT, CHALK_DRAW_SOUND_ID, CHALK_DRAW_SOUND);
+        Registry.register(Registries.SOUND_EVENT, CHALK_DRAW_SOUND_ID, CHALK_DRAW_SOUND);
 
         for (DyeColor color : DyeColor.values()) {
             String colorName = color.getName();
@@ -50,13 +50,19 @@ public class ChalkPlus implements ModInitializer {
         }
 
         CHALK_MARK_BLOCK_ENTITY = Registry.register(
-            Registry.BLOCK_ENTITY_TYPE,
+            Registries.BLOCK_ENTITY_TYPE,
             id("chalk_mark"),
             FabricBlockEntityTypeBuilder.create(
                 ChalkMarkBlockEntity::new,
                 ALL_MARK_BLOCKS.toArray(new Block[0])
             ).build(null)
         );
+
+        ItemGroupEvents.modifyEntriesEvent(new Identifier("minecraft", "functional")).register(entries -> {
+            for (ChalkItem item : ALL_CHALK_ITEMS) {
+                entries.add(item);
+            }
+        });
 
         ChalkNetworking.registerServerReceivers();
     }
@@ -75,14 +81,14 @@ public class ChalkPlus implements ModInitializer {
             color,
             glowing,
             waxed,
-            new FabricItemSettings().group(ItemGroup.DECORATIONS).maxDamage(CHALK_DURABILITY)
+            new FabricItemSettings().maxDamage(CHALK_DURABILITY)
         );
         ALL_CHALK_ITEMS.add(item);
-        return Registry.register(Registry.ITEM, id(id), item);
+        return Registry.register(Registries.ITEM, id(id), item);
     }
 
     private static ChalkMarkBlock registerBlock(String id, ChalkMarkBlock block) {
-        return Registry.register(Registry.BLOCK, id(id), block);
+        return Registry.register(Registries.BLOCK, id(id), block);
     }
 
     public static Identifier id(String path) {

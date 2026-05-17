@@ -119,7 +119,7 @@ public final class ChalkNetworking {
 
         world.setBlockState(markPos, placementState, 3);
         if (placementState.get(ChalkMarkBlock.WATERLOGGED)) {
-            world.createAndScheduleFluidTick(markPos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+            world.scheduleFluidTick(markPos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         }
 
         ChalkMarkBlockEntity chalkMarkBlockEntity = getOrCreateDrawingBlockEntity(world, markPos);
