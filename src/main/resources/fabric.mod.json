@@ -7,7 +7,11 @@
   "authors": [
     "DalvSync"
   ],
-  "contact": {},
+  "contact": {
+    "homepage": "https://modrinth.com/mod/chalkplus",
+    "sources": "https://github.com/DalvSync/ChalkPlus",
+    "issues": "https://github.com/DalvSync/ChalkPlus/issues"
+  },
   "license": "MIT",
   "icon": "assets/chalkplus/icon.png",
   "environment": "*",
