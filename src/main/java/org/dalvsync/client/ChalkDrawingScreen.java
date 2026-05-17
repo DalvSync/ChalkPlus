@@ -74,12 +74,12 @@ public class ChalkDrawingScreen extends Screen {
         DrawableHelper.fill(matrices, panelLeft, panelTop, panelRight, panelBottom, 0xFFC6C6C6);
         DrawableHelper.fill(matrices, panelLeft + 3, panelTop + 3, panelRight - 3, panelBottom - 3, 0xFF4B4B4B);
         DrawableHelper.fill(matrices, panelLeft + 6, panelTop + 6, panelRight - 6, panelBottom - 6, 0xFF262626);
-        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, this.title, this.width / 2, panelTop + 12, 0xFFFFFF);
+        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, this.title.asOrderedText(), this.width / 2, panelTop + 12, 0xFFFFFF);
 
         Text sideText = Text.translatable("screen.chalkplus.side", this.facing.getName());
         this.textRenderer.drawWithShadow(matrices, sideText, panelLeft + 14, panelTop + 28, 0xE0E0E0);
         if (!this.faceStack.isEmpty()) {
-            this.itemRenderer.renderGuiItemIcon(matrices, this.faceStack, panelRight - 30, panelTop + 22);
+            this.itemRenderer.renderGuiItemIcon(this.faceStack, panelRight - 30, panelTop + 22);
         }
 
         this.renderDrawingArea(matrices);
@@ -175,7 +175,7 @@ public class ChalkDrawingScreen extends Screen {
         DrawableHelper.fill(matrices, left, top, left + this.buttonWidth, top + BUTTON_HEIGHT, border);
         DrawableHelper.fill(matrices, left + 1, top + 1, left + this.buttonWidth - 1, top + BUTTON_HEIGHT - 1, innerBorder);
         DrawableHelper.fill(matrices, left + 2, top + 2, left + this.buttonWidth - 2, top + BUTTON_HEIGHT - 2, fill);
-        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, Text.translatable(key), left + this.buttonWidth / 2, top + 5, textColor);
+        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, Text.translatable(key).asOrderedText(), left + this.buttonWidth / 2, top + 5, textColor);
     }
 
     private boolean paintAt(double mouseX, double mouseY, int button) {
