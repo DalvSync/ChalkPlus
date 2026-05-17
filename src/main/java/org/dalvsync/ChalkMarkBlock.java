@@ -107,17 +107,12 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    protected MapCodec<? extends BlockWithEntity> getCodec() {
-        return CODEC;
-    }
-
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
         return world.isClient ? null : validateTicker(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
     }
 
     @Override
-    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
+    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
         ChalkItem item;
         if (state.get(GLOWING)) {
             item = ChalkPlus.GLOWING_CHALKS.get(this.color);
