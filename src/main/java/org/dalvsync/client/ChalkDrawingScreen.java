@@ -128,7 +128,7 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     @Override
-    public void close() {
+    public void onClose() {
         if (!this.closedByButton) {
             this.sendDrawing();
         }
