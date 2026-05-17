@@ -1,12 +1,12 @@
 package org.dalvsync;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.Blocks;
-import net.minecraft.block.Material;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
 import net.minecraft.block.entity.BlockEntity;
@@ -27,7 +27,6 @@ import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.DyeColor;
-import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -47,6 +46,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     public static final BooleanProperty CUSTOM = BooleanProperty.of("custom");
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
+    private static final MapCodec<ChalkMarkBlock> CODEC = DyeColor.CODEC.fieldOf("color").xmap(ChalkMarkBlock::new, ChalkMarkBlock::getColor);
     private static final VoxelShape UP_SHAPE = Block.createCuboidShape(0.0D, 0.0D, 0.0D, 16.0D, 1.0D, 16.0D);
     private static final VoxelShape DOWN_SHAPE = Block.createCuboidShape(0.0D, 15.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     private static final VoxelShape NORTH_SHAPE = Block.createCuboidShape(0.0D, 0.0D, 15.0D, 16.0D, 16.0D, 16.0D);
@@ -58,7 +58,8 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     private final DyeColor color;
 
     public ChalkMarkBlock(DyeColor color) {
-        super(FabricBlockSettings.of(Material.DECORATION, color)
+        super(AbstractBlock.Settings.create()
+            .mapColor(color)
             .breakInstantly()
             .noCollision()
             .nonOpaque()
@@ -105,12 +106,17 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return world.isClient ? null : checkType(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
+    protected MapCodec<? extends BlockWithEntity> getCodec() {
+        return CODEC;
     }
 
     @Override
-    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
+        return world.isClient ? null : validateTicker(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
+    }
+
+    @Override
+    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         ChalkItem item;
         if (state.get(GLOWING)) {
             item = ChalkPlus.GLOWING_CHALKS.get(this.color);
@@ -181,7 +187,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         return !state.get(WATERLOGGED) && isWater(fluid);
     }
 
@@ -222,7 +228,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
         if (state.get(WAXED) && state.get(WATERLOGGED)) {
             world.setBlockState(pos, state.with(WATERLOGGED, false), 3);
             return new ItemStack(Items.WATER_BUCKET);
@@ -242,11 +248,9 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         World world,
         BlockPos pos,
         PlayerEntity player,
-        Hand hand,
         BlockHitResult hit
     ) {
-        ItemStack heldStack = player.getStackInHand(hand);
-        if (!heldStack.isEmpty()) {
+        if (!player.getMainHandStack().isEmpty()) {
             return ActionResult.PASS;
         }
 

@@ -2,13 +2,10 @@ package org.dalvsync.client;
 
 import java.util.Arrays;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.block.BlockState;
-import net.minecraft.client.gui.DrawableHelper;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
@@ -58,9 +55,9 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         this.layout();
-        this.renderBackground(matrices);
+        this.renderBackground(context, mouseX, mouseY, delta);
 
         int panelPadding = 16;
         int buttonRowWidth = this.buttonWidth * 3 + BUTTON_GAP * 2;
@@ -70,24 +67,24 @@ public class ChalkDrawingScreen extends Screen {
         int panelRight = this.width / 2 + contentWidth / 2 + panelPadding;
         int panelBottom = this.buttonTop + BUTTON_HEIGHT + 12;
 
-        DrawableHelper.fill(matrices, panelLeft - 2, panelTop - 2, panelRight + 2, panelBottom + 2, 0xFF000000);
-        DrawableHelper.fill(matrices, panelLeft, panelTop, panelRight, panelBottom, 0xFFC6C6C6);
-        DrawableHelper.fill(matrices, panelLeft + 3, panelTop + 3, panelRight - 3, panelBottom - 3, 0xFF4B4B4B);
-        DrawableHelper.fill(matrices, panelLeft + 6, panelTop + 6, panelRight - 6, panelBottom - 6, 0xFF262626);
-        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, this.title, this.width / 2, panelTop + 12, 0xFFFFFF);
+        context.fill(panelLeft - 2, panelTop - 2, panelRight + 2, panelBottom + 2, 0xFF000000);
+        context.fill(panelLeft, panelTop, panelRight, panelBottom, 0xFFC6C6C6);
+        context.fill(panelLeft + 3, panelTop + 3, panelRight - 3, panelBottom - 3, 0xFF4B4B4B);
+        context.fill(panelLeft + 6, panelTop + 6, panelRight - 6, panelBottom - 6, 0xFF262626);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, panelTop + 12, 0xFFFFFF);
 
         Text sideText = Text.translatable("screen.chalkplus.side", this.facing.getName());
-        this.textRenderer.drawWithShadow(matrices, sideText, panelLeft + 14, panelTop + 28, 0xE0E0E0);
+        context.drawTextWithShadow(this.textRenderer, sideText, panelLeft + 14, panelTop + 28, 0xE0E0E0);
         if (!this.faceStack.isEmpty()) {
-            this.itemRenderer.renderGuiItemIcon(matrices, this.faceStack, panelRight - 30, panelTop + 22);
+            context.drawItem(this.faceStack, panelRight - 30, panelTop + 22);
         }
 
-        this.renderDrawingArea(matrices);
-        this.renderButton(matrices, this.doneLeft, this.buttonTop, "screen.chalkplus.done", mouseX, mouseY);
-        this.renderButton(matrices, this.clearLeft, this.buttonTop, "screen.chalkplus.clear", mouseX, mouseY);
-        this.renderButton(matrices, this.cancelLeft, this.buttonTop, "screen.chalkplus.cancel", mouseX, mouseY);
+        this.renderDrawingArea(context);
+        this.renderButton(context, this.doneLeft, this.buttonTop, "screen.chalkplus.done", mouseX, mouseY);
+        this.renderButton(context, this.clearLeft, this.buttonTop, "screen.chalkplus.clear", mouseX, mouseY);
+        this.renderButton(context, this.cancelLeft, this.buttonTop, "screen.chalkplus.cancel", mouseX, mouseY);
 
-        super.render(matrices, mouseX, mouseY, delta);
+        super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
@@ -145,9 +142,9 @@ public class ChalkDrawingScreen extends Screen {
         return false;
     }
 
-    private void renderDrawingArea(MatrixStack matrices) {
-        DrawableHelper.fill(matrices, this.gridLeft - 2, this.gridTop - 2, this.gridLeft + this.gridSize + 2, this.gridTop + this.gridSize + 2, 0xFF1F1F1F);
-        DrawableHelper.fill(matrices, this.gridLeft, this.gridTop, this.gridLeft + this.gridSize, this.gridTop + this.gridSize, 0xFF000000 | this.faceColor);
+    private void renderDrawingArea(DrawContext context) {
+        context.fill(this.gridLeft - 2, this.gridTop - 2, this.gridLeft + this.gridSize + 2, this.gridTop + this.gridSize + 2, 0xFF1F1F1F);
+        context.fill(this.gridLeft, this.gridTop, this.gridLeft + this.gridSize, this.gridTop + this.gridSize, 0xFF000000 | this.faceColor);
 
         for (int row = 0; row < ChalkMarkBlockEntity.DRAWING_SIZE; row++) {
             for (int column = 0; column < ChalkMarkBlockEntity.DRAWING_SIZE; column++) {
@@ -155,27 +152,27 @@ public class ChalkDrawingScreen extends Screen {
                 int x = this.gridLeft + column * this.cellSize;
                 int y = this.gridTop + row * this.cellSize;
                 if (ChalkMarkBlockEntity.hasPixelColor(this.drawing[index])) {
-                    DrawableHelper.fill(matrices, x + 1, y + 1, x + this.cellSize, y + this.cellSize, 0xFF000000 | ChalkMarkBlockEntity.getPixelColor(this.drawing[index]));
+                    context.fill(x + 1, y + 1, x + this.cellSize, y + this.cellSize, 0xFF000000 | ChalkMarkBlockEntity.getPixelColor(this.drawing[index]));
                 }
 
-                DrawableHelper.fill(matrices, x, y, x + 1, y + this.cellSize, 0x55202020);
-                DrawableHelper.fill(matrices, x, y, x + this.cellSize, y + 1, 0x55202020);
+                context.fill(x, y, x + 1, y + this.cellSize, 0x55202020);
+                context.fill(x, y, x + this.cellSize, y + 1, 0x55202020);
             }
         }
     }
 
-    private void renderButton(MatrixStack matrices, int left, int top, String key, int mouseX, int mouseY) {
+    private void renderButton(DrawContext context, int left, int top, String key, int mouseX, int mouseY) {
         boolean hovered = this.isButtonHovered(mouseX, mouseY, left, top);
         int border = hovered ? 0xFFE0E0E0 : 0xFF8A8A8A;
         int innerBorder = hovered ? 0xFF5F5F5F : 0xFF3F3F3F;
         int fill = hovered ? 0xFF4A4A4A : 0xFF303030;
         int textColor = hovered ? 0xFFFFFFFF : 0xFFE6E6E6;
 
-        DrawableHelper.fill(matrices, left - 1, top - 1, left + this.buttonWidth + 1, top + BUTTON_HEIGHT + 1, 0xFF000000);
-        DrawableHelper.fill(matrices, left, top, left + this.buttonWidth, top + BUTTON_HEIGHT, border);
-        DrawableHelper.fill(matrices, left + 1, top + 1, left + this.buttonWidth - 1, top + BUTTON_HEIGHT - 1, innerBorder);
-        DrawableHelper.fill(matrices, left + 2, top + 2, left + this.buttonWidth - 2, top + BUTTON_HEIGHT - 2, fill);
-        DrawableHelper.drawCenteredTextWithShadow(matrices, this.textRenderer, Text.translatable(key), left + this.buttonWidth / 2, top + 5, textColor);
+        context.fill(left - 1, top - 1, left + this.buttonWidth + 1, top + BUTTON_HEIGHT + 1, 0xFF000000);
+        context.fill(left, top, left + this.buttonWidth, top + BUTTON_HEIGHT, border);
+        context.fill(left + 1, top + 1, left + this.buttonWidth - 1, top + BUTTON_HEIGHT - 1, innerBorder);
+        context.fill(left + 2, top + 2, left + this.buttonWidth - 2, top + BUTTON_HEIGHT - 2, fill);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable(key), left + this.buttonWidth / 2, top + 5, textColor);
     }
 
     private boolean paintAt(double mouseX, double mouseY, int button) {
@@ -208,15 +205,13 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     private void sendDrawing() {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeBlockPos(this.markPos);
-        buf.writeEnumConstant(this.facing);
-        buf.writeEnumConstant(this.hand);
-        buf.writeEnumConstant(this.drawingUpDirection);
-        for (int pixel : this.drawing) {
-            buf.writeInt(ChalkMarkBlockEntity.sanitizePixel(pixel));
-        }
-        ClientPlayNetworking.send(ChalkNetworking.SAVE_DRAWING, buf);
+        ClientPlayNetworking.send(new ChalkNetworking.SaveDrawingPayload(
+            this.markPos,
+            this.facing,
+            this.hand,
+            this.drawingUpDirection,
+            this.drawing
+        ));
     }
 
     private void layout() {

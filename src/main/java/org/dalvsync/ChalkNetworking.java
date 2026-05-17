@@ -1,45 +1,51 @@
 package org.dalvsync;
 
+import java.util.Arrays;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.PacketByteBuf;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.Hand;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 
 public final class ChalkNetworking {
-    public static final Identifier SAVE_DRAWING = ChalkPlus.id("save_drawing");
-    public static final Identifier SYNC_DRAWING = ChalkPlus.id("sync_drawing");
+    public static final CustomPayload.Id<SaveDrawingPayload> SAVE_DRAWING = new CustomPayload.Id<>(ChalkPlus.id("save_drawing"));
+    public static final CustomPayload.Id<SyncDrawingPayload> SYNC_DRAWING = new CustomPayload.Id<>(ChalkPlus.id("sync_drawing"));
 
     private static final double MAX_DRAWING_DISTANCE_SQUARED = 8.0D * 8.0D;
     private static final double SYNC_DISTANCE_SQUARED = 64.0D * 64.0D;
+    private static boolean payloadTypesRegistered;
 
     private ChalkNetworking() {
     }
 
-    public static void registerServerReceivers() {
-        ServerPlayNetworking.registerGlobalReceiver(SAVE_DRAWING, (server, player, handler, buf, responseSender) -> {
-            BlockPos markPos = buf.readBlockPos();
-            Direction facing = buf.readEnumConstant(Direction.class);
-            Hand hand = buf.readEnumConstant(Hand.class);
-            Direction drawingUpDirection = buf.readEnumConstant(Direction.class);
-            int[] drawing = new int[ChalkMarkBlockEntity.PIXEL_COUNT];
-            for (int i = 0; i < drawing.length; i++) {
-                drawing[i] = ChalkMarkBlockEntity.sanitizePixel(buf.readInt());
-            }
+    public static void registerPayloadTypes() {
+        if (payloadTypesRegistered) {
+            return;
+        }
 
-            server.execute(() -> saveDrawing(player, markPos, facing, hand, drawingUpDirection, drawing));
-        });
+        PayloadTypeRegistry.playC2S().register(SAVE_DRAWING, SaveDrawingPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(SYNC_DRAWING, SyncDrawingPayload.CODEC);
+        payloadTypesRegistered = true;
+    }
+
+    public static void registerServerReceivers() {
+        registerPayloadTypes();
+        ServerPlayNetworking.registerGlobalReceiver(SAVE_DRAWING, (payload, context) ->
+            saveDrawing(context.player(), payload.markPos(), payload.facing(), payload.hand(), payload.drawingUpDirection(), payload.drawing())
+        );
     }
 
     private static void saveDrawing(ServerPlayerEntity player, BlockPos markPos, Direction facing, Hand hand, Direction drawingUpDirection, int[] drawing) {
@@ -53,7 +59,7 @@ public final class ChalkNetworking {
         }
 
         ChalkItem chalk = (ChalkItem) stack.getItem();
-        ServerWorld world = player.getWorld();
+        ServerWorld world = (ServerWorld) player.getWorld();
         BlockState replacedState = world.getBlockState(markPos);
         boolean replacingMark = isSameSurfaceMark(replacedState, facing);
         boolean occupiedByOtherMark = replacedState.getBlock() instanceof ChalkMarkBlock && !replacingMark;
@@ -94,7 +100,7 @@ public final class ChalkNetworking {
         boolean hasFluid = !fluidState.isEmpty();
         boolean isWater = fluidState.getFluid() == Fluids.WATER || fluidState.getFluid() == Fluids.FLOWING_WATER;
 
-        if (!replacingMark && !replacedState.getMaterial().isReplaceable() && !hasFluid) {
+        if (!replacingMark && !replacedState.isReplaceable() && !hasFluid) {
             return;
         }
 
@@ -141,7 +147,7 @@ public final class ChalkNetworking {
         }
 
         if (!player.getAbilities().creativeMode && paintedPixels > 0) {
-            stack.damage(paintedPixels, player, brokenPlayer -> brokenPlayer.sendToolBreakStatus(hand));
+            stack.damage(paintedPixels, player, getEquipmentSlot(hand));
         }
 
         ChalkAdvancements.grantMarkPlaced(player, chalk);
@@ -234,15 +240,111 @@ public final class ChalkNetworking {
     private static void syncDrawingToNearbyPlayers(ServerWorld world, BlockPos pos, ChalkMarkBlockEntity blockEntity) {
         for (ServerPlayerEntity player : world.getPlayers()) {
             if (player.squaredDistanceTo(Vec3d.ofCenter(pos)) <= SYNC_DISTANCE_SQUARED) {
-                PacketByteBuf buf = PacketByteBufs.create();
-                buf.writeBlockPos(pos);
-                buf.writeEnumConstant(blockEntity.getDrawingUpDirection());
-                int[] drawing = blockEntity.getDrawing();
-                for (int pixel : drawing) {
-                    buf.writeInt(ChalkMarkBlockEntity.sanitizePixel(pixel));
-                }
-                ServerPlayNetworking.send(player, SYNC_DRAWING, buf);
+                ServerPlayNetworking.send(player, new SyncDrawingPayload(pos, blockEntity.getDrawingUpDirection(), blockEntity.getDrawing()));
             }
         }
+    }
+
+    private static EquipmentSlot getEquipmentSlot(Hand hand) {
+        return hand == Hand.OFF_HAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
+    }
+
+    public record SaveDrawingPayload(BlockPos markPos, Direction facing, Hand hand, Direction drawingUpDirection, int[] drawing) implements CustomPayload {
+        public static final PacketCodec<RegistryByteBuf, SaveDrawingPayload> CODEC = PacketCodec.ofStatic(
+            SaveDrawingPayload::write,
+            SaveDrawingPayload::read
+        );
+
+        public SaveDrawingPayload {
+            drawing = sanitizeDrawingCopy(drawing);
+        }
+
+        @Override
+        public CustomPayload.Id<SaveDrawingPayload> getId() {
+            return SAVE_DRAWING;
+        }
+
+        @Override
+        public int[] drawing() {
+            return Arrays.copyOf(this.drawing, this.drawing.length);
+        }
+
+        private static SaveDrawingPayload read(RegistryByteBuf buf) {
+            BlockPos markPos = buf.readBlockPos();
+            Direction facing = buf.readEnumConstant(Direction.class);
+            Hand hand = buf.readEnumConstant(Hand.class);
+            Direction drawingUpDirection = buf.readEnumConstant(Direction.class);
+            int[] drawing = readDrawing(buf);
+            return new SaveDrawingPayload(markPos, facing, hand, drawingUpDirection, drawing);
+        }
+
+        private static void write(RegistryByteBuf buf, SaveDrawingPayload payload) {
+            buf.writeBlockPos(payload.markPos);
+            buf.writeEnumConstant(payload.facing);
+            buf.writeEnumConstant(payload.hand);
+            buf.writeEnumConstant(payload.drawingUpDirection);
+            writeDrawing(buf, payload.drawing);
+        }
+    }
+
+    public record SyncDrawingPayload(BlockPos pos, Direction drawingUpDirection, int[] drawing) implements CustomPayload {
+        public static final PacketCodec<RegistryByteBuf, SyncDrawingPayload> CODEC = PacketCodec.ofStatic(
+            SyncDrawingPayload::write,
+            SyncDrawingPayload::read
+        );
+
+        public SyncDrawingPayload {
+            drawing = sanitizeDrawingCopy(drawing);
+        }
+
+        @Override
+        public CustomPayload.Id<SyncDrawingPayload> getId() {
+            return SYNC_DRAWING;
+        }
+
+        @Override
+        public int[] drawing() {
+            return Arrays.copyOf(this.drawing, this.drawing.length);
+        }
+
+        private static SyncDrawingPayload read(RegistryByteBuf buf) {
+            BlockPos pos = buf.readBlockPos();
+            Direction drawingUpDirection = buf.readEnumConstant(Direction.class);
+            int[] drawing = readDrawing(buf);
+            return new SyncDrawingPayload(pos, drawingUpDirection, drawing);
+        }
+
+        private static void write(RegistryByteBuf buf, SyncDrawingPayload payload) {
+            buf.writeBlockPos(payload.pos);
+            buf.writeEnumConstant(payload.drawingUpDirection);
+            writeDrawing(buf, payload.drawing);
+        }
+    }
+
+    private static int[] readDrawing(RegistryByteBuf buf) {
+        int[] drawing = new int[ChalkMarkBlockEntity.PIXEL_COUNT];
+        for (int i = 0; i < drawing.length; i++) {
+            drawing[i] = ChalkMarkBlockEntity.sanitizePixel(buf.readInt());
+        }
+        return drawing;
+    }
+
+    private static void writeDrawing(RegistryByteBuf buf, int[] drawing) {
+        int[] sanitizedDrawing = sanitizeDrawingCopy(drawing);
+        for (int pixel : sanitizedDrawing) {
+            buf.writeInt(pixel);
+        }
+    }
+
+    private static int[] sanitizeDrawingCopy(int[] drawing) {
+        int[] sanitizedDrawing = new int[ChalkMarkBlockEntity.PIXEL_COUNT];
+        if (drawing == null) {
+            return sanitizedDrawing;
+        }
+
+        for (int i = 0; i < sanitizedDrawing.length && i < drawing.length; i++) {
+            sanitizedDrawing[i] = ChalkMarkBlockEntity.sanitizePixel(drawing[i]);
+        }
+        return sanitizedDrawing;
     }
 }

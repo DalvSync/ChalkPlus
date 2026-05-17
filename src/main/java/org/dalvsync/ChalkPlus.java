@@ -8,22 +8,25 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.block.entity.BlockEntityType;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 
 public class ChalkPlus implements ModInitializer {
     public static final String MOD_ID = "chalkplus";
     public static final int CHALK_DURABILITY = 64;
     public static final Identifier CHALK_DRAW_SOUND_ID = id("draw_chalk");
     public static final SoundEvent CHALK_DRAW_SOUND = SoundEvent.of(CHALK_DRAW_SOUND_ID);
+    private static final RegistryKey<ItemGroup> FUNCTIONAL_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier("minecraft", "functional"));
 
     public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
@@ -36,6 +39,7 @@ public class ChalkPlus implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ChalkNetworking.registerPayloadTypes();
         Registry.register(Registries.SOUND_EVENT, CHALK_DRAW_SOUND_ID, CHALK_DRAW_SOUND);
 
         for (DyeColor color : DyeColor.values()) {
@@ -58,7 +62,7 @@ public class ChalkPlus implements ModInitializer {
             ).build(null)
         );
 
-        ItemGroupEvents.modifyEntriesEvent(new Identifier("minecraft", "functional")).register(entries -> {
+        ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_GROUP).register(entries -> {
             for (ChalkItem item : ALL_CHALK_ITEMS) {
                 entries.add(item);
             }
@@ -81,7 +85,7 @@ public class ChalkPlus implements ModInitializer {
             color,
             glowing,
             waxed,
-            new FabricItemSettings().maxDamage(CHALK_DURABILITY)
+            new Item.Settings().maxDamage(CHALK_DURABILITY)
         );
         ALL_CHALK_ITEMS.add(item);
         return Registry.register(Registries.ITEM, id(id), item);

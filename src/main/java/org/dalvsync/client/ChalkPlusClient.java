@@ -70,23 +70,17 @@ public class ChalkPlusClient implements ClientModInitializer {
             ChalkMarkBlockEntityRenderer::new
         );
 
+        ChalkNetworking.registerPayloadTypes();
         UseBlockCallback.EVENT.register(this::openDrawingScreen);
         ClientTickEvents.END_CLIENT_TICK.register(ChalkPlusClient::applyPendingDrawings);
-        ClientPlayNetworking.registerGlobalReceiver(ChalkNetworking.SYNC_DRAWING, (client, handler, buf, responseSender) -> {
-            BlockPos pos = buf.readBlockPos();
-            Direction drawingUpDirection = buf.readEnumConstant(Direction.class);
-            int[] drawing = new int[ChalkMarkBlockEntity.PIXEL_COUNT];
-            for (int i = 0; i < drawing.length; i++) {
-                drawing[i] = ChalkMarkBlockEntity.sanitizePixel(buf.readInt());
-            }
-
-            client.execute(() -> {
-                if (client.world == null) {
+        ClientPlayNetworking.registerGlobalReceiver(ChalkNetworking.SYNC_DRAWING, (payload, context) -> {
+            context.client().execute(() -> {
+                if (context.client().world == null) {
                     return;
                 }
 
-                PENDING_DRAWINGS.put(pos, new PendingDrawing(drawingUpDirection, drawing));
-                applyDrawing(client, pos, drawingUpDirection, drawing);
+                PENDING_DRAWINGS.put(payload.pos(), new PendingDrawing(payload.drawingUpDirection(), payload.drawing()));
+                applyDrawing(context.client(), payload.pos(), payload.drawingUpDirection(), payload.drawing());
             });
         });
     }
