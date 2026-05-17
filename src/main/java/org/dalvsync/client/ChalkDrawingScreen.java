@@ -59,7 +59,7 @@ public class ChalkDrawingScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         this.layout();
-        this.renderBackground(context, mouseX, mouseY, delta);
+        this.renderBackground(context);
 
         int panelPadding = 16;
         int buttonRowWidth = this.buttonWidth * 3 + BUTTON_GAP * 2;

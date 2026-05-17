@@ -1,7 +1,7 @@
 package org.dalvsync;
 
 import java.util.UUID;
-import net.minecraft.advancement.AdvancementEntry;
+import net.minecraft.advancement.Advancement;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -65,7 +65,7 @@ public final class ChalkAdvancements {
     }
 
     private static void grant(MinecraftServer server, ServerPlayerEntity player, String path) {
-        AdvancementEntry advancement = server.getAdvancementLoader().get(ChalkPlus.id(path));
+        Advancement advancement = server.getAdvancementLoader().get(ChalkPlus.id(path));
         if (advancement != null) {
             player.getAdvancementTracker().grantCriterion(advancement, CRITERION);
         }

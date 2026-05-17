@@ -108,7 +108,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return world.isClient ? null : validateTicker(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
+        return world.isClient ? null : checkType(type, ChalkPlus.CHALK_MARK_BLOCK_ENTITY, ChalkMarkBlockEntity::tick);
     }
 
     @Override
@@ -183,7 +183,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         return !state.get(WATERLOGGED) && isWater(fluid);
     }
 
@@ -224,7 +224,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     }
 
     @Override
-    public ItemStack tryDrainFluid(PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
         if (state.get(WAXED) && state.get(WATERLOGGED)) {
             world.setBlockState(pos, state.with(WATERLOGGED, false), 3);
             return new ItemStack(Items.WATER_BUCKET);
