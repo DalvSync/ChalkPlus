@@ -128,7 +128,7 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
+    public void close() {
         if (!this.closedByButton) {
             this.sendDrawing();
         }
@@ -142,7 +142,7 @@ public class ChalkDrawingScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() {
+    public boolean shouldPause() {
         return false;
     }
 

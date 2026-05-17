@@ -53,7 +53,7 @@ public final class ChalkNetworking {
         }
 
         ChalkItem chalk = (ChalkItem) stack.getItem();
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = player.getWorld();
         BlockState replacedState = world.getBlockState(markPos);
         boolean replacingMark = isSameSurfaceMark(replacedState, facing);
         boolean occupiedByOtherMark = replacedState.getBlock() instanceof ChalkMarkBlock && !replacingMark;
@@ -119,7 +119,7 @@ public final class ChalkNetworking {
 
         world.setBlockState(markPos, placementState, 3);
         if (placementState.get(ChalkMarkBlock.WATERLOGGED)) {
-            world.getFluidTickScheduler().schedule(markPos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+            world.createAndScheduleFluidTick(markPos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         }
 
         ChalkMarkBlockEntity chalkMarkBlockEntity = getOrCreateDrawingBlockEntity(world, markPos);

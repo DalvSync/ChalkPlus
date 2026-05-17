@@ -227,7 +227,7 @@ public class ChalkMarkBlockEntity extends BlockEntity {
     }
 
     @Override
-    public NbtCompound writeNbt(NbtCompound tag) {
+    protected void writeNbt(NbtCompound tag) {
         super.writeNbt(tag);
         tag.putIntArray(DRAWING_COLORS_KEY, this.drawing);
         tag.putString(DRAWING_UP_KEY, this.drawingUpDirection.getName());
@@ -235,17 +235,16 @@ public class ChalkMarkBlockEntity extends BlockEntity {
             tag.putUuid("Owner", this.ownerUuid);
         }
 
-        return tag;
     }
 
     @Override
     public BlockEntityUpdateS2CPacket toUpdatePacket() {
-        return new BlockEntityUpdateS2CPacket(this.pos, 0, this.toInitialChunkDataNbt());
+        return BlockEntityUpdateS2CPacket.create(this);
     }
 
     @Override
     public NbtCompound toInitialChunkDataNbt() {
-        return this.writeNbt(new NbtCompound());
+        return this.createNbt();
     }
 
     private void setLegacyDrawing(byte[] drawing, BlockState state) {

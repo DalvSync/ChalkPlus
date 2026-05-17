@@ -339,8 +339,8 @@ public class ChalkMarkBlockEntityRenderer implements BlockEntityRenderer<ChalkMa
         float normalY,
         float normalZ
     ) {
-        Matrix4f model = entry.getModel();
-        Matrix3f normal = entry.getNormal();
+        Matrix4f model = entry.getPositionMatrix();
+        Matrix3f normal = entry.getNormalMatrix();
         this.vertex(vertexConsumer, model, normal, x1, y1, z1, red, green, blue, light, 0.0F, 1.0F, normalX, normalY, normalZ);
         this.vertex(vertexConsumer, model, normal, x2, y2, z2, red, green, blue, light, 1.0F, 1.0F, normalX, normalY, normalZ);
         this.vertex(vertexConsumer, model, normal, x3, y3, z3, red, green, blue, light, 1.0F, 0.0F, normalX, normalY, normalZ);
