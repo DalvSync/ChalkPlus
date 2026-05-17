@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chalkplus:item/glowing_yellow_chalk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 15793941
+      }
+    ]
+  }
+}

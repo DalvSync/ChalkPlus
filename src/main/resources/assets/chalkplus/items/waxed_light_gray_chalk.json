@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chalkplus:item/waxed_light_gray_chalk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 9145227
+      }
+    ]
+  }
+}

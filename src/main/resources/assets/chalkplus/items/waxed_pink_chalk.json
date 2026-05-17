@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chalkplus:item/waxed_pink_chalk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 14050703
+      }
+    ]
+  }
+}

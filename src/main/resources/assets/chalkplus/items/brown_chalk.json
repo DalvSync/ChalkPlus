@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chalkplus:item/brown_chalk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 6372384
+      }
+    ]
+  }
+}
