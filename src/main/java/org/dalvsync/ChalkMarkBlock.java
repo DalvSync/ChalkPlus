@@ -56,7 +56,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
     private final DyeColor color;
 
     public ChalkMarkBlock(DyeColor color) {
-        super(FabricBlockSettings.of(Material.DECORATION, color)
+        super(FabricBlockSettings.of(Material.AIR, color)
             .breakInstantly()
             .noCollision()
             .nonOpaque()

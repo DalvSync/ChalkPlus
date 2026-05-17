@@ -2,7 +2,7 @@ package org.dalvsync;
 
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.BlockState;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Tickable;
@@ -206,7 +206,7 @@ public class ChalkMarkBlockEntity extends BlockEntity implements Tickable {
     }
 
     @Override
-    public void fromTag(BlockState state, NbtCompound tag) {
+    public void fromTag(BlockState state, CompoundTag tag) {
         super.fromTag(state, tag);
         if (tag.contains(DRAWING_COLORS_KEY, 11)) {
             this.setDrawing(tag.getIntArray(DRAWING_COLORS_KEY));
@@ -227,8 +227,8 @@ public class ChalkMarkBlockEntity extends BlockEntity implements Tickable {
     }
 
     @Override
-    public NbtCompound writeNbt(NbtCompound tag) {
-        super.writeNbt(tag);
+    public CompoundTag toTag(CompoundTag tag) {
+        super.toTag(tag);
         tag.putIntArray(DRAWING_COLORS_KEY, this.drawing);
         tag.putString(DRAWING_UP_KEY, this.drawingUpDirection.getName());
         if (this.ownerUuid != null) {
@@ -240,12 +240,12 @@ public class ChalkMarkBlockEntity extends BlockEntity implements Tickable {
 
     @Override
     public BlockEntityUpdateS2CPacket toUpdatePacket() {
-        return new BlockEntityUpdateS2CPacket(this.pos, 0, this.toInitialChunkDataNbt());
+        return new BlockEntityUpdateS2CPacket(this.pos, 0, this.toInitialChunkDataTag());
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt() {
-        return this.writeNbt(new NbtCompound());
+    public CompoundTag toInitialChunkDataTag() {
+        return this.toTag(new CompoundTag());
     }
 
     private void setLegacyDrawing(byte[] drawing, BlockState state) {
