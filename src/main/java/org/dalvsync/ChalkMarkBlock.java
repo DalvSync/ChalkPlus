@@ -169,7 +169,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         }
 
         if (state.get(WATERLOGGED)) {
-            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+            world.createAndScheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         }
 
         return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
@@ -196,10 +196,10 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
             BlockState washedState = this.washCustomDrawing(world, pos, state, fluidState.getBlockState(), true);
             if (washedState.getBlock() instanceof ChalkMarkBlock) {
                 world.setBlockState(pos, washedState, 3);
-                world.scheduleFluidTick(pos, fluid, fluid.getTickRate(world));
+                world.createAndScheduleFluidTick(pos, fluid, fluid.getTickRate(world));
             } else {
                 world.setBlockState(pos, fluidState.getBlockState(), 3);
-                world.scheduleFluidTick(pos, fluid, fluid.getTickRate(world));
+                world.createAndScheduleFluidTick(pos, fluid, fluid.getTickRate(world));
             }
 
             return true;
@@ -208,7 +208,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
         if (state.get(WAXED)) {
             if (!state.get(WATERLOGGED)) {
                 world.setBlockState(pos, state.with(WATERLOGGED, true), 3);
-                world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+                world.createAndScheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
                 return true;
             }
 
@@ -217,7 +217,7 @@ public class ChalkMarkBlock extends BlockWithEntity implements Waterloggable {
 
         ChalkAdvancements.grantWashedAway(world, pos);
         world.setBlockState(pos, fluidState.getBlockState(), 3);
-        world.scheduleFluidTick(pos, fluid, fluid.getTickRate(world));
+        world.createAndScheduleFluidTick(pos, fluid, fluid.getTickRate(world));
         return true;
     }
 
