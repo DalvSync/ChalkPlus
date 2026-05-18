@@ -26,7 +26,8 @@ public class ChalkPlus implements ModInitializer {
     public static final int CHALK_DURABILITY = 64;
     public static final Identifier CHALK_DRAW_SOUND_ID = id("draw_chalk");
     public static final SoundEvent CHALK_DRAW_SOUND = SoundEvent.of(CHALK_DRAW_SOUND_ID);
-    private static final RegistryKey<ItemGroup> FUNCTIONAL_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier("minecraft", "functional"));
+    private static final RegistryKey<ItemGroup> FUNCTIONAL_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier("minecraft", "colored_blocks"));
+    private static final RegistryKey<ItemGroup> TOOLS_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier("minecraft", "tools"));
 
     public static final Map<DyeColor, ChalkMarkBlock> CHALK_MARK_BLOCKS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, ChalkItem> REGULAR_CHALKS = new EnumMap<>(DyeColor.class);
@@ -62,6 +63,11 @@ public class ChalkPlus implements ModInitializer {
         );
 
         ItemGroupEvents.modifyEntriesEvent(FUNCTIONAL_GROUP).register(entries -> {
+            for (ChalkItem item : ALL_CHALK_ITEMS) {
+                entries.add(item);
+            }
+        });
+        ItemGroupEvents.modifyEntriesEvent(TOOLS_GROUP).register(entries -> {
             for (ChalkItem item : ALL_CHALK_ITEMS) {
                 entries.add(item);
             }
